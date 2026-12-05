@@ -1,818 +1,221 @@
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- font awesome -->
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css"
-        integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
-    <!-- Import Google Icon Font -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <!-- Compiled and minified CSS -->
-    <link rel="stylesheet" href="css/materialize.min.css">
-    <style>
-        .banner {
-        position: relative;
-        }
-        .banner h2 {
-        font-size: 100px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twelve Olympians</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #d8b45a; }
+:root {
+  --accent: #d8b45a;
+  --night: #0d0f1f;
+  --night-2: #151834;
+  --marble: #ece6d8;
+  --muted: #a9a8b8;
+  --gold: #d8b45a;
+  --display: "Marcellus", "Trajan Pro", Georgia, serif;
+  --body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  transition: --accent .8s ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--night); color: var(--marble); font-family: var(--body); font-size: 1.3rem; line-height: 1.65; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
-        .banner img {
-        width: 100%;
-        }
-        .banner .title {
-        background: black;
-        position: absolute;
-        color: white;
-        top: 20%;
-        right: 100;
-        padding: 30px;
-        border-radius: 300px;
-        border: 4px double white;
-        }
-        body {
-            background-color: black;
-            color: white;
-            min-height: 100vh;
-            justify-content: center;
-            align-items: center;
-        }
+/* Navigation */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(18px, 4vw, 56px); background: linear-gradient(var(--night), transparent); transition: background .3s, box-shadow .3s; }
+.nav.solid { background: rgba(13,15,31,.88); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(216,180,90,.25); }
+.brand { font-family: var(--display); font-size: 1.7rem; letter-spacing: .08em; color: var(--gold); }
+.nav ul { display: flex; gap: 28px; list-style: none; font-family: var(--display); font-size: 1.05rem; }
+.nav ul a { padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .25s, color .25s; }
+.nav ul a:hover { border-color: var(--gold); color: var(--gold); }
 
-        header nav {
-            padding: 5px;
-        }
-        header a.logo {
-        color: white;
-        border: 4px double white;
-        display: inline-block;
-        border-right: 500px;
-        border-radius: 25px;
-        font-size: 69px;
-        }
-        ul li a {
-            font-size: 20px;
-        }
-        div h2.Zeus {
-        color: purple;
-        }
-        div h2.Poseidon {
-        color: powderblue;
-        }
-        div h2.Hera {
-        color: white;
-        }
-        div h2.Demeter {
-        color: green;
-        }
-        div h2.Aphrodite {
-        color: red;
-        }
-        div h2.Athena {
-        color: gold;
-        }
-        div h2.Artemis {
-        color: rgb(50, 246, 66);
-        }
-        div h2.Apollo {
-        color: lightskyblue;
-        }
-        div h2.Ares {
-        color: black;
-        }
-        div h2.Hephaestus {
-        color: rgb(245, 126, 28);
-        }
-        div h2.Hermes {
-        color: #f6f332;
-        }
-        div h2.Dionysus {
-        color: #cf32f6;
-        }
-        div.Zeus p:hover {
-            background-color: purple;
-        }
-        div.Poseidon p:hover {
-            background-color: powderblue;
-        }
-        div.Hera p:hover {
-            background-color: white;
-        }
-        div.Demeter p:hover {
-            background-color: green;
-        }
-        div.Aphrodite p:hover {
-            background-color: rgb(175, 22, 22);
-        }
-        div.Athena p:hover {
-            background-color: rgb(153, 136, 38);
-        }
-        div.Artemis p:hover {
-            background-color: rgb(72, 199, 83);
-        }
-        div.Apollo p:hover {
-            background-color: lightskyblue;
-        }
-        div.Ares p:hover {
-            background-color: black;
-        }
-        div.Hephaestus p:hover {
-            background-color: rgb(245, 126, 28);
-        }
-        div.Hermes p:hover {
-            background-color: #f6f332;
-        }
-        div.Dionysus p:hover {
-            background-color: #cf32f6;
-        }
-        nav {
-            background-color: white;
-        }
-        nav li a {
-            text-decoration: none;
-            color: white;
-            font-size: 25px;
-        }
-        nav li a:hover {
-        text-decoration: underline;
-        background-color: purple;
-        }
-        img {
-            display: inline-block;
-            max-width: 100%;
-        }
-        footer {
-        background: purple;
-        color: white;
-        padding: 20px;
-        text-align: center;
-        }
-        form input {
-        margin: 20px 0;
-        padding: 10px 20px;
-        font-size: 24px;
-        border: 4px solid white;
-        border-radius: 28px;
-        }
-        form input:focus {
-        border: 4px dashed #4b4b4b;
-        outline: none;
-        }
-        section.join {
-        background: #f4f4f4;
-        text-align: center;
-        padding: 60px 20px;
-        color: #4b4b4b;
-        }
-        @media screen and (max-width: 1400px) {
-        .banner .title h2 {
-            font-size: 40px;
-        }
-        }
+/* Hero */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 0 clamp(20px, 6vw, 96px) clamp(48px, 10vh, 110px); background: linear-gradient(to top, var(--night) 4%, rgba(13,15,31,.35) 55%, rgba(13,15,31,.6)), url("img/greek.jpg") center/cover no-repeat; overflow: hidden; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 11vw, 9rem); line-height: .95; letter-spacing: .02em; text-shadow: 0 4px 40px rgba(0,0,0,.6); animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.hero h1 span { display: block; color: var(--gold); }
+.hero p { max-width: 34ch; margin-top: 26px; font-style: italic; color: var(--marble); animation: rise 1.4s .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
-        @media screen and (max-width: 960px) {
-        .banner .title h2 {
-            font-size: 28px;
-        }
-        }
+/* Intro */
+.intro { max-width: 760px; margin: 0 auto; padding: clamp(70px, 12vw, 140px) 24px 50px; text-align: center; }
+.intro h2, .divider h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 24px; color: var(--gold); }
+.intro p { color: var(--marble); }
 
-        @media screen and (max-width: 700px) {
-        .banner .title {
-            font-size: 20px;
-            position: relative;
-            text-align: center;
-            margin-left: 200px;
-        }
+/* Index of gods */
+.index { display: flex; gap: clamp(14px, 2.4vw, 30px); justify-content: center; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; padding: 10px 24px 90px; }
+.index a { display: grid; justify-items: center; gap: 8px; width: 92px; font-family: var(--display); font-size: .95rem; color: var(--muted); transition: color .25s, transform .25s; }
+.index a img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid var(--c); padding: 3px; background: var(--night); filter: grayscale(.7); transition: filter .3s, transform .3s, box-shadow .3s; }
+.index a:hover { color: var(--c); transform: translateY(-4px); }
+.index a:hover img { filter: none; box-shadow: 0 0 24px -2px var(--c); }
 
-        .banner .title br {
-            display: none;
-        }
-    }
+/* Parallax dividers */
+.divider { position: relative; min-height: 55vh; display: grid; place-items: center; text-align: center; padding: 60px 24px; background: linear-gradient(rgba(13,15,31,.55), rgba(13,15,31,.75)), url("img/parallax.jpg") center/cover fixed; }
+.divider h2 { color: var(--marble); margin: 0; max-width: 18ch; text-shadow: 0 2px 30px #000; }
 
-        div.col img {
-            padding: 10px;
-            margin-bottom: -20px;
-        }
-        div.start p {
-            font-size: 20px;
-            padding: 20px;
-        }
-        section.banner h2::selection {
-        background-color: blue;
-        }
-        section.banner span::selection {
-        background-color: blue;
-        }
-        section.banner h2::hover {
-        background-color: blue;
-        }
-        section.banner span::hover {
-        background-color: blue;
-        }
-        .container-button {
-            justify-content: center;
-            align-items: center;
-        }
-        .container-button a {
-            position: relative;
-            width: 150px;
-            height: 60px;
-            display: inline-block;
-            background-color: white;
-            margin: 10px;
-        }
-        .container-button a:before,
-        .container-button a:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-color: red;
-            transition: 0.5s;
-        }
-        .container-button a:hover:before {
-            inset: -3px;
-        }
-        .container-button a:hover:after {
-            inset: -3px;
-            filter: blur(10px);
-        }
-        .container-button a:nth-child(1):before,
-        .container-button a:nth-child(1):after {
-            background: linear-gradient(35deg, gold, #0e1538, purple);
-        }
-        .container-button a:nth-child(2):before,
-        .container-button a:nth-child(2):after {
-            background: linear-gradient(135deg, blue, #0e1538, lightskyblue);
-        }
-        .container-button a:nth-child(3):before,
-        .container-button a:nth-child(3):after {
-            background: linear-gradient(35deg, #d400d4, #0e1538, green);
-        }
-        .container-button a:nth-child(4):before,
-        .container-button a:nth-child(4):after {
-            background: linear-gradient(135deg, lightgreen, #0e1538, lightskyblue);
-        }
-        .container-button a:nth-child(5):before,
-        .container-button a:nth-child(5):after {
-            background: linear-gradient(35deg, #d400d4, #0e1538, red);
-        }
-        .container-button a:nth-child(6):before,
-        .container-button a:nth-child(6):after {
-            background: linear-gradient(135deg, gold, #0e1538, white);
-        }
-        .container-button a:nth-child(7):before,
-        .container-button a:nth-child(7):after {
-            background: linear-gradient(35deg, white, #0e1538, rgb(117, 26, 26));
-        }
-        .container-button a:nth-child(8):before,
-        .container-button a:nth-child(8):after {
-            background: linear-gradient(135deg, lightskyblue, #0e1538, gold);
-        }
-        .container-button a:nth-child(9):before,
-        .container-button a:nth-child(9):after {
-            background: linear-gradient(35deg, red, red, red);
-        }
-        .container-button a:nth-child(10):before,
-        .container-button a:nth-child(10):after {
-            background: linear-gradient(135deg, rgb(231, 111, 13), #0e1538, black);
-        }
-        .container-button a:nth-child(11):before,
-        .container-button a:nth-child(11):after {
-            background: linear-gradient(35deg, lightskyblue, #0e1538, rgb(144, 212, 255));
-        }
-        .container-button a:nth-child(12):before,
-        .container-button a:nth-child(12):after {
-            background: linear-gradient(135deg, #cf32f6, #0e1538, red);
-        }
-        .container-button span {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #0e1538;
+/* God sections */
+.god { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(30px, 6vw, 90px); align-items: center; max-width: 1180px; margin: 0 auto; padding: clamp(60px, 10vw, 130px) 24px; }
+.god:nth-of-type(even) .portrait { order: 2; }
+.portrait { position: relative; }
+.portrait::before { content: ""; position: absolute; inset: -14px; border: 1px solid var(--accent); border-radius: 999px 999px 6px 6px; opacity: .55; transition: opacity .4s, inset .4s; }
+.portrait img { position: relative; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 999px 999px 4px 4px; filter: saturate(.9) contrast(1.05); clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(.2,.7,.2,1), transform .6s; }
+.god.in .portrait img { clip-path: inset(0 0 0 0); }
+.portrait:hover::before { opacity: 1; inset: -22px; }
+.portrait:hover img { transform: scale(1.015); }
+.god h3 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; color: var(--accent); }
+.roman { margin: 10px 0 26px; font-style: italic; color: var(--muted); }
+.domain { display: inline-block; margin-bottom: 20px; padding: 4px 16px; border: 1px solid var(--accent); border-radius: 999px; font-size: 1.05rem; color: var(--accent); }
+.god p.desc { max-width: 52ch; }
+.god .symbols { margin-top: 20px; color: var(--muted); font-size: 1.1rem; }
+.god .symbols b { font-weight: 600; color: var(--marble); }
 
+/* Music + footer */
+.music { position: fixed; right: 22px; bottom: 22px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 11px 18px; border: 1px solid var(--gold); border-radius: 999px; background: rgba(13,15,31,.85); backdrop-filter: blur(8px); color: var(--gold); font: 1.05rem var(--display); cursor: pointer; transition: background .25s, color .25s; }
+.music:hover, .music[aria-pressed="true"] { background: var(--gold); color: var(--night); }
+.bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
+.bars i { width: 3px; height: 4px; background: currentColor; }
+.music[aria-pressed="true"] .bars i { animation: eq .9s ease-in-out infinite alternate; }
+.bars i:nth-child(2) { animation-delay: .25s; } .bars i:nth-child(3) { animation-delay: .5s; }
+@keyframes eq { to { height: 14px; } }
+footer { padding: 60px 24px 90px; text-align: center; color: var(--muted); border-top: 1px solid rgba(216,180,90,.25); font-size: 1.05rem; }
+footer strong { display: block; margin-bottom: 8px; font: 1.6rem var(--display); color: var(--gold); letter-spacing: .08em; font-weight: 400; }
 
-            z-index: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            color: white;
-            letter-spacing: 2px;
-            border: 1px solid #020516;
-
-
-            overflow: hidden;
-        }
-        .container-button a span:before {
-            content: "";
-            position: absolute;
-            right: 60%;
-            top: 0;
-            background-color: rgba(255, 255, 255, 0.1);
-            width: 100%;
-            height: 100%;
-            transform: skew(25deg);
-        }
-        * {
-            margin: 0px;
-            padding: 0px;
-            font-family: 'Times New Roman', Times, serif;
-        }
-
-        .card {
-            max-width: 560px;
-            height: 400px;
-            margin: 20px;
-            overflow: hidden;
-        }
-        .img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 3px;
-        }
-        .intro {
-            height: auto;
-            width: 100%;
-            padding: 6px;
-            box-sizing: border-box;
-            position: absolute;
-            background: rgb(27, 27, 27, .5);
-            color: white;
-            transition: 1.5s;
-        }
-        .intro h1 {
-            margin: 10px;
-            font-style: 40px;
-        }
-
-        .intro p {
-            margin: 10px;
-            font-style: 20px;
-        }
-        section div.card p {
-            font-size: 30px;
-        }
-        .card:hover {
-            cursor: pointer;
-        }
-        .card:hover .intro {
-            height: auto;
-            max-width: 100%;
-            bottom: 50px;
-            background: wheat;
-        }
-
-        .card:hover p {
-            opacity: 1;
-            visibility: visible;
-        }
-        .card:hover img {
-            transform: scale(1.1) rotate(-3deg);
-        }
-        section.container {
-            display: flex;
-        }
-        div h1.Zeus {
-            color: purple;
-        }
-        div h1.Poseidon {
-            color: powderblue;
-        }
-        div h1.Hera {
-            color: white;
-        }
-        div h1.Demeter {
-            color: green;
-        }
-        div h1.Aphrodite {
-            color: red;
-        }
-        div h1.Athena {
-            color: gold;
-        }
-        div h1.Apollo {
-            color: lightskyblue;
-        }
-        div h1.Artemis {
-            color: rgb(50, 246, 66);
-        }
-        div h1.Ares {
-            color: black;
-        }
-        div h1.Hephaestus {
-            color: rgb(245, 126, 28);
-        }
-        div h1.Dionysus {
-            color: #cf32f6;
-        }
-        div h1.Hermes {
-            color: #f6f332;
-        }
-        div.col p {
-            font-size: 30px;
-        }
-        header {
-            padding: 10px;
-            position: fixed;
-            width: 100%;
-            z-index: 1;
-        }
-        .brand-logo {
-            margin-left: 50px;
-        }
-        .container-button {
-            margin-left: 40px;
-        }
-        .container {
-            max-width: 100%;
-        }
-        .zeus,
-        .poseidon,
-        .hera,
-        .athena,
-        .artemis,
-        .apollo,
-        .demeter,
-        .aphrodite,
-        .ares,
-        .hephaestus,
-        .hermes,
-        .dionysus {
-            padding: 50px;
-            justify-content: center;
-            align-items: center;
-            font-size: 60px;
-        }
-    </style>
-    <title>Website</title>
-
+@media (max-width: 820px) {
+  .god { grid-template-columns: 1fr; }
+  .god:nth-of-type(even) .portrait { order: 0; }
+  .portrait { max-width: 420px; margin: 0 auto; width: 100%; }
+  .nav ul li:first-child { display: none; }
+  .divider { background-attachment: scroll; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .portrait img { clip-path: none; }
+}
+</style>
 </head>
-
 <body>
-    <header>
-        <nav class="nav-wrapper transparent z-depth-0">
-            <div class="container">
-                <a href="#" class="brand-logo purple-text logo">Greek</a>
-                <a href="#" class="sidenav-trigger" data-target="mobile-menu">
-                    <i class="material-icons">menu</i>
-                </a>
-                <ul class="right hide-on-med-and-down">
-                    <li><a href="#gods">The Greek Gods</a></li>
-                    <li><a href="#" class="tooltipped btn-floating btn-small purple" data-tooltip="Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a></li>
-                    <li><a href="#" class="tooltipped btn-floating btn-small purple" data-tooltip="Facebook">
-                            <i class="fab fa-facebook"></i>
-                        </a></li>
-                    <li><a href="#" class="tooltipped btn-floating btn-small purple" data-tooltip="Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a></li>
-                </ul>
-                <ul class="sidenav purple" id="mobile-menu">
-                    <li><a href="#">The Greek Gods</a></li>
-                    <li><a href="#">Instagram</a></li>
-                    <li><a href="#">Facebook</a></li>
-                    <li><a href="#">Twitter</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
-    <section class="banner">
-        <img src="img/greek.jpg" alt="Greek banner">
-        <div class="title purple-text">
-            <h2>The Twelve <br><span>Olympians</span></h2>
-        </div>
-    </section>
-    <div class="col s12 l6 start" id="gods">
-        <h2 class="purple-text center-align">The Greek Gods & Goddesses</h2>
-        <p class="center-align">At the center of Greek mythology is the pantheon of gods and goddesses who were said to live on Mount Olympus, the highest mountain in Greece. From their lofty perch, they ruled every aspect of human life. Olympian deities looked like men and women (though they could change themselves into animals and other things) and were — as many myths recounted — vulnerable to human foibles and passions...</p>
-    </div>
-    <div class="container-button">
-        <a href="#zeus" class="greek"><span>Zeus</span></a>
-        <a href="#poseidon" class="greek"><span>Poseidon</span></a>
-        <a href="#hera" class="greek"><span>Hera</span></a>
-        <a href="#demeter" class="greek"><span>Demeter</span></a>
-        <a href="#aphrodite" class="greek"><span>Aphrodite</span></a>
-        <a href="#athena" class="greek"><span>Athena</span></a>
-        <a href="#artemis" class="greek"><span>Artemis</span></a>
-        <a href="#apollo" class="greek"><span>Apollo</span></a>
-        <a href="#ares" class="greek"><span>Ares</span></a>
-        <a href="#hephaestus" class="greek"><span>Hephaestus</span></a>
-        <a href="#hermes" class="greek"><span>Hermes</span></a>
-        <a href="#dionysus" class="greek"><span>Dionysus</span></a>
-    </div>
-    <!-- Photos / grid-->
-    <div class="parallax-container">
-        <div class="parallax">
-            <img src="img/parallax.jpg" alt="" class="responsive-img">
-        </div>
-    </div>
-    <section>
-        <div class="row zeus" id="zeus">
-            <div class="col s12 l4">
-                <img src="img/zeus.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 offset-l1 Zeus">
-                <h2 class="Zeus">Zeus</h2>
-                <p>Zeus is the god of the sky in ancient Greek mythology. As the chief Greek deity, Zeus is considered the ruler, protector, and father of all gods and humans. Zeus is often depicted as an older man with a beard and is represented by symbols such as the lightning bolt and the eagle.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="zeus">
-                <div class="intro">
-                    <h1 class="Zeus">Zeus (Jupiter)</h1>
-                    <p>The king of all the Gods (and father to many) and God of Weather, Law and Fate</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-        <div class="row poseidon" id="poseidon">
-            <div class="col s12 l4 push-l7 offset-l1">
-                <img src="img/poseidon.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 pull-l5 offset-l1 right-align Poseidon">
-                <h2 class="Poseidon">Poseidon</h2>
-                <p>Poseidon, in ancient Greek religion, god of the sea (and of water generally), earthquakes, and horses. He is distinguished from Pontus, the personification of the sea and the oldest Greek divinity of the waters. The name Poseidon means either “husband of the earth” or “lord of the earth.”</p>
-            </div>
-        </div>
-    </section>
-    <section>
-        <section class="container section scrollspy">
-            <div class="container">
-                <div class="card z-depth-2">
-                    <img src="img/pic.jpg" alt="poseidon">
-                    <div class="intro">
-                        <h1 class="Poseidon">Poseidon (Neptune)</h1>
-                        <p>God of the sea</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    <section>
-        <div class="row hera" id="hera">
-            <div class="col s12 l4">
-                <img src="img/hera.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 offset-l1 Hera">
-                <h2 class="Hera">Hera</h2>
-                <p>In ancient Greek religion, Hera is the goddess of marriage, women and family, and the protector of women during childbirth. She is queen of the twelve Olympians and Mount Olympus, sister and wife of Zeus, and daughter of the Titans Cronus and Rhea. One of her defining characteristics in myth is her jealous and vengeful nature in dealing with any who offend her, especially Zeus' numerous adulterous lovers and illegitimate offspring.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="hera">
-                <div class="intro">
-                    <h1 class="Hera">Hera (Juno)</h1>
-                    <p>The queen of the Gods and Goddess of women and marriage</p>
-                </div>
-            </div>
-        </div>
-    </section>
-        <div class="row demeter" id="demeter">
-            <div class="col s12 l4 push-l7 offset-l1">
-                <img src="img/demeter.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 pull-l5 offset-l1 right-align Demeter">
-                <h2 class="Demeter">Demeter</h2>
-                <p>Demeter was the Ancient Greek goddess of the harvest. She was a very important goddess to Ancient Greek people, who farmed a lot of their food. Demeter had a kind and beautiful daughter, called Persephone, who she loved very much.</p>
-            </div>
-        </div>
-    </section>
-    <section>
-        <section class="container section scrollspy">
-            <div class="container">
-                <div class="card z-depth-2">
-                    <img src="img/pic.jpg" alt="demeter">
-                    <div class="intro">
-                        <h1 class="Demeter">Demeter (Ceres)</h1>
-                        <p>Goddess of agriculture and grain</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    
-        <div class="row aphrodite" id="aphrodite">
-            <div class="col s12 l4">
-                <img src="img/aphrodite.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 offset-l1 Aphrodite">
-                <h2 class="Aphrodite">Aphrodite</h2>
-                <p>While best known as Aphrodite, goddess of love, she was the ancient Greek goddess of love, beauty, fertility, physical pleasure (particularly sexual), eternal youth, grace, and beauty. Additionally, she played roles in commerce, war, and politics, and perhaps most notably, as one of the progenitors of the Trojan War.</p>
-            </div>
-        </div>
-    </section>
-        
-    <section>
-        <section class="container section scrollspy">
-            <div class="container">
-                <div class="card z-depth-2">
-                    <img src="img/pic.jpg" alt="aphrodite">
-                    <div class="intro">
-                        <h1 class="Aphrodite">Aphrodite (Venus)</h1>
-                        <p>Goddess of beauty and love</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <div class="row athena" id="athena">
-            <div class="col s12 l4 push-l7 offset-l1">
-                <img src="img/athena.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 pull-l5 offset-l1 right-align Athena">
-                <h2 class="Athena">Athena</h2>
-                <p>Athena was one of the twelve chief Olympian deities and the goddess associated with wisdom, craft, and warfare. In wars—where she was most commonly depicted—Athena embodied cold rationality, tactics, and strategy. Athena's cold logic stood in direct contrast to her brother Ares' rage, violence, and impulsiveness.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="zeus">
-                <div class="intro">
-                    <h1 class="Athena">Athena (Minerva)</h1>
-                    <p>Goddess of wisdom and defense</p>
-                </div>
-            </div>
-        </div> 
-    </section>
-    <section>
-        <div class="row artemis" id="artemis">
-            <div class="col s12 l4">
-                <img src="img/artemis.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 offset-l1 Artemis">
-                <h2 class="Artemis">Artemis</h2>
-                <p>Artemis was the goddess of chastity, hunting, and the moon, often depicted with her trusty bow and arrow and a short tunic to aid in running through the woods. Her maidenly virtue—for she swore never to marry—was presented in counterpoint to the passionate and fiery Aphrodite.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="artemis">
-                <div class="intro">
-                    <h1 class="Artemis">Artemis (Diana)</h1>
-                    <p>Goddess of hunting, animals and childbirth</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section>
-        
-        <div class="row apollo" id="apollo">
-            <div class="col s12 l4 push-l7 offset-l1">
-                <img src="img/apollo.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 pull-l5 offset-l1 right-align Apollo">
-                <h2 class="Apollo">Apollo</h2>
-                <p>Apollo has been recognized as a god of archery, music and dance, truth and prophecy, healing and diseases, the Sun and light, poetry, and more. One of the most important and complex of the Greek gods, he is the son of Zeus and Leto, and the twin brother of Artemis, goddess of the hunt.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="apollo">
-                <div class="intro">
-                    <h1 class="Apollo">Apollo (Apollo)</h1>
-                    <p>God of prophesy, music and poetry and knowledge</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section>
-        
-        <div class="row ares" id="ares">
-            <div class="col s12 l4">
-                <img src="img/ares.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 offset-l1 Ares">
-                <h2 class="Ares">Ares</h2>
-                <p>Ares was the ancient Greek god of war or, more properly, the spirit of battle. He represented the distasteful aspects of brutal warfare and slaughter. Ares was never very popular, and his worship was not extensive in Greece.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="ares">
-                <div class="intro">
-                    <h1 class="Ares">Ares (Mars)</h1>
-                    <p>God of war</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section>
-        
-        <div class="row hephaestus" id="hephaestus">
-            <div class="col s12 l4 push-l7 offset-l1">
-                <img src="img/hephaestus.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 pull-l5 offset-l1 right-align Hephaestus">
-                <h2 class="Hephaestus">Hephaestus</h2>
-                <p>Hephaestus is the Greek god of artisans, blacksmiths, carpenters, craftsmen, fire, metallurgy, metalworking, sculpture and volcanoes. Hephaestus's Roman counterpart is Vulcan. In Greek mythology, Hephaestus was either the son of Zeus and Hera or he was Hera's parthenogenous child.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="hephaestus">
-                <div class="intro">
-                    <h1 class="Hephaestus">Hephaestus (Vulcan)</h1>
-                    <p>God of fire, metalworking and sculpture</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section>
-        
-        <div class="row hermes" id="hermes">
-            <div class="col s12 l4">
-                <img src="img/hermes.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 offset-l1 Hermes">
-                <h2 class="Hermes">Hermes</h2>
-                <p>Hermes was the ancient Greek god of trade, wealth, luck, fertility, animal husbandry, sleep, language, thieves, and travel. One of the cleverest and most mischievous of the 12 Olympian gods, Hermes was their herald and messenger.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="hermes">
-                <div class="intro">
-                    <h1 class="Hermes">Hermes (Mercury)</h1>
-                    <p>God of travel, hospitality and trade and Zeus's personal messenger</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section>
-        
-        <div class="row dionysus" id="dionysus">
-            <div class="col s12 l4 push-l7 offset-l1">
-                <img src="img/dionysus.jpg" alt="" class="responsive-img materialboxed">
-            </div>
-            <div class="col s12 l6 pull-l5 offset-l1 right-align Dionysus">
-                <h2 class="Dionysus">Dionysus</h2>
-                <p>Originally Dionysus was the Greek god of fertility. Later, he came to be known chiefly as the god of wine and pleasure. The Romans called him Bacchus. Dionysus was the son of the supreme god Zeus and Semele, the daughter of a king.</p>
-            </div>
-        </div>
-    </section>
-    <section class="container section scrollspy">
-        <div class="container">
-            <div class="card z-depth-2">
-                <img src="img/pic.jpg" alt="dionysus">
-                <div class="intro">
-                    <h1 class="Dionysus">Dionysus (Bacchus)</h1>
-                    <p>God of wine, pleasure and festivity</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <div class="parallax-container">
-        <div class="parallax">
-            <img src="img/parallax.jpg" alt="" class="responsive-img">
-        </div>
-    </div>
 
-    <script src="js/jquery.js"></script>
-    <!-- Compiled and minified JavaScript -->
-    <script src="js/materialize.min.js"></script>
-    
-    <script>
-        $('.tooltipped').tooltip();
-        $('.materialboxed').materialbox();
-        $('.parallax').parallax();
-        $('.scrollspy').scrollSpy();
-        $(document).ready(function () {
-        $('.sidenav').sidenav();
-        });
-        $(document).ready(function () {
-            $('.greek').greek();
-        });
-    </script>
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">Greek</a>
+  <ul>
+    <li><a href="#gods">About</a></li>
+    <li><a href="#index">The Twelve</a></li>
+  </ul>
+</nav>
 
+<header class="hero" id="top">
+  <div>
+    <h1>The Twelve <span>Olympians</span></h1>
+    <p>Meet the gods and goddesses who ruled from the peak of Mount Olympus.</p>
+  </div>
+</header>
+
+<section class="intro" id="gods">
+  <h2>The Greek Gods and Goddesses</h2>
+  <p>At the center of Greek mythology is the pantheon of gods and goddesses who were said to live on Mount Olympus, the highest mountain in Greece. From their lofty perch, they ruled every aspect of human life. Olympian deities looked like men and women (though they could change themselves into animals and other things) and were, as many myths recounted, vulnerable to human foibles and passions.</p>
 </section>
-    <footer>
-        <p class="copyright">&copy;Copyright 2023 Greek</p>
-    </footer>
-</main>
-<audio autoplay loop">
-<source src="music.mp3">
-Does not support the audio</audio>
-</audio>
-</body>
 
+<nav class="index" id="index" aria-label="Choose a god"></nav>
+
+<div class="divider"><h2>Twelve thrones above the clouds</h2></div>
+
+<main id="pantheon"></main>
+
+<div class="divider"><h2>Their stories still shape our own</h2></div>
+
+<footer>
+  <strong>Greek</strong>
+  &copy; 2023 Greek. All rights reserved.
+</footer>
+
+<button class="music" id="music" type="button" aria-pressed="false">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="musicLabel">Play music</span>
+</button>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+const gods = [
+  { id: "zeus", name: "Zeus", roman: "Jupiter", color: "#b58cff", domain: "King of the gods, weather, law and fate",
+    text: "Zeus is the god of the sky in ancient Greek mythology. As the chief Greek deity, Zeus is considered the ruler, protector, and father of all gods and humans.", symbols: "Lightning bolt, eagle, oak" },
+  { id: "poseidon", name: "Poseidon", roman: "Neptune", color: "#4fd1c5", domain: "God of the sea",
+    text: "Poseidon, in ancient Greek religion, is the god of the sea (and of water generally), earthquakes, and horses. His name means either “husband of the earth” or “lord of the earth.”", symbols: "Trident, horse, dolphin" },
+  { id: "hera", name: "Hera", roman: "Juno", color: "#e8e4f0", domain: "Queen of the gods, women and marriage",
+    text: "Hera is the goddess of marriage, women and family, and the protector of women during childbirth. She is queen of the twelve Olympians, sister and wife of Zeus, and known for her jealous and vengeful nature toward anyone who offends her.", symbols: "Peacock, diadem, pomegranate" },
+  { id: "demeter", name: "Demeter", roman: "Ceres", color: "#7bd389", domain: "Goddess of agriculture and grain",
+    text: "Demeter was the goddess of the harvest, and an important figure to a people who farmed much of their food. Her kind and beautiful daughter Persephone was the one she loved most.", symbols: "Wheat, torch, cornucopia" },
+  { id: "aphrodite", name: "Aphrodite", roman: "Venus", color: "#ff6b9a", domain: "Goddess of love and beauty",
+    text: "Aphrodite was the goddess of love, beauty, fertility, physical pleasure, eternal youth and grace. She also played roles in commerce, war, and politics, and was one of the progenitors of the Trojan War.", symbols: "Dove, rose, scallop shell" },
+  { id: "athena", name: "Athena", roman: "Minerva", color: "#e6bd4f", domain: "Goddess of wisdom and defense",
+    text: "Athena was the goddess of wisdom, craft, and warfare. In war she embodied cold rationality, tactics, and strategy, in direct contrast to her brother Ares and his rage, violence, and impulsiveness.", symbols: "Owl, olive tree, aegis" },
+  { id: "artemis", name: "Artemis", roman: "Diana", color: "#5ee27a", domain: "Goddess of hunting, animals and childbirth",
+    text: "Artemis was the goddess of chastity, hunting, and the moon, often shown with her bow and arrow and a short tunic made for running through the woods. She swore never to marry, a counterpoint to the passionate Aphrodite.", symbols: "Bow, crescent moon, deer" },
+  { id: "apollo", name: "Apollo", roman: "Apollo", color: "#66b8ff", domain: "God of prophecy, music, poetry and knowledge",
+    text: "Apollo is recognized as a god of archery, music and dance, truth and prophecy, healing, the Sun and light, and poetry. He is the son of Zeus and Leto, and the twin brother of Artemis.", symbols: "Lyre, laurel, sun chariot" },
+  { id: "ares", name: "Ares", roman: "Mars", color: "#e2543f", domain: "God of war",
+    text: "Ares was the god of war, or more properly, the spirit of battle. He represented the distasteful aspects of brutal warfare and slaughter, and was never very popular or widely worshipped in Greece.", symbols: "Spear, helmet, vulture" },
+  { id: "hephaestus", name: "Hephaestus", roman: "Vulcan", color: "#ff8a2b", domain: "God of fire, metalworking and sculpture",
+    text: "Hephaestus is the god of artisans, blacksmiths, carpenters, craftsmen, fire, metallurgy, sculpture and volcanoes. He was either the son of Zeus and Hera or Hera’s parthenogenous child.", symbols: "Hammer, anvil, tongs" },
+  { id: "hermes", name: "Hermes", roman: "Mercury", color: "#f6e84a", domain: "God of travel, trade and Zeus’s messenger",
+    text: "Hermes was the god of trade, wealth, luck, fertility, animal husbandry, sleep, language, thieves, and travel. One of the cleverest and most mischievous of the twelve, he was the herald and messenger of the gods.", symbols: "Winged sandals, caduceus, winged cap" },
+  { id: "dionysus", name: "Dionysus", roman: "Bacchus", color: "#d36bff", domain: "God of wine, pleasure and festivity",
+    text: "Originally Dionysus was the god of fertility. Later, he came to be known chiefly as the god of wine and pleasure. He was the son of the supreme god Zeus and Semele, the daughter of a king.", symbols: "Grapevine, thyrsus, leopard" }
+];
+
+const fallback = "this.onerror=null;this.src='img/pic.jpg'";
+const pantheon = document.getElementById("pantheon");
+const index = document.getElementById("index");
+
+gods.forEach(g => {
+  index.insertAdjacentHTML("beforeend",
+    `<a href="#${g.id}" style="--c:${g.color}"><img src="img/${g.id}.jpg" alt="" onerror="${fallback}" loading="lazy"><span>${g.name}</span></a>`);
+  pantheon.insertAdjacentHTML("beforeend", `
+    <section class="god" id="${g.id}" data-color="${g.color}">
+      <div class="portrait"><img src="img/${g.id}.jpg" alt="Depiction of ${g.name}" onerror="${fallback}" loading="lazy"></div>
+      <div>
+        <h3>${g.name}</h3>
+        <p class="roman">Roman name: ${g.roman}</p>
+        <span class="domain">${g.domain}</span>
+        <p class="desc">${g.text}</p>
+        <p class="symbols"><b>Symbols:</b> ${g.symbols}</p>
+      </div>
+    </section>`);
+});
+
+// Reveal each portrait once, and shift the page accent to the god in view
+const reveal = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .25 });
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) document.documentElement.style.setProperty("--accent", e.target.dataset.color);
+}), { rootMargin: "-45% 0px -45% 0px" });
+document.querySelectorAll(".god").forEach(s => {
+  s.style.setProperty("--accent", s.dataset.color);
+  reveal.observe(s); spy.observe(s);
+});
+
+// Solid nav after scrolling
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 60);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// Music: browsers block autoplay, so play on the first click or tap anywhere, with a button to toggle
+const bgm = document.getElementById("bgm"), btn = document.getElementById("music"), label = document.getElementById("musicLabel");
+bgm.volume = .4;
+const setState = on => { btn.setAttribute("aria-pressed", on); label.textContent = on ? "Pause music" : "Play music"; };
+const start = () => bgm.play().then(() => setState(true)).catch(() => setState(false));
+btn.addEventListener("click", e => {
+  e.stopPropagation();
+  if (bgm.paused) { start(); } else { bgm.pause(); setState(false); }
+  removeEventListener("pointerdown", firstTouch);
+});
+function firstTouch(e) { if (!btn.contains(e.target)) { start(); removeEventListener("pointerdown", firstTouch); } }
+addEventListener("pointerdown", firstTouch);
+bgm.addEventListener("error", () => { label.textContent = "music.mp3 not found"; btn.disabled = true; });
+</script>
+</body>
 </html>
